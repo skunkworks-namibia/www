@@ -8,9 +8,9 @@ Run `python3 -m http.server 8000 --directory docs` and visit `http://localhost:8
 
 ## Publishing
 
-Configure GitHub Pages to deploy from `main` and `/docs`. Keep links relative so the same files work at a GitHub Pages project path and at the future corporate hostname. The website currently routes enquiries to Skunkworks Africa.
+Configure GitHub Pages to deploy from `main` and `/docs`. Keep links relative so the same files work at a GitHub Pages project path and at the future corporate hostname. The private preview is at https://scaling-disco-w9mvvok.pages.github.io/ and requires repository access. The website currently routes enquiries to Skunkworks Africa.
 
-For the custom domain, verify control of `skunkworks.na` for the organisation. Configure `www.skunkworks.na` in Pages and use the account's Pages hostname for the DNS CNAME. Verify HTTPS, redirects and certificate coverage before making the address canonical. Then publish the canonical sitemap, submit it in Google Search Console and add the Namibia store link once its checkout or quotation journey is verified.
+For the custom domain, verify control of `skunkworks.na` for the organisation. Configure `www.skunkworks.na` in Pages and use the account's Pages hostname for the DNS CNAME. Verify HTTPS, redirects and certificate coverage before making the address canonical. Run `python3 scripts/configure_site.py https://www.skunkworks.na` at public cutover. After both form destinations pass delivery testing, run the same command with `--enable-forms`. Then publish the canonical sitemap, submit it in Google Search Console and add the Namibia store link once its checkout or quotation journey is verified.
 
 ## Editorial changes
 
