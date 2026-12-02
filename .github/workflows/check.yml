@@ -1,0 +1,19 @@
+name: Check website
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published pages and links
+        run: python3 scripts/check_site.py docs
+      - name: Check PHP syntax and synthetic form submissions
+        run: |
+          php -l forms/public/index.php
+          php -l forms/src/enquiry.php
+          php -l forms/tests/enquiry.php
+          php forms/tests/enquiry.php

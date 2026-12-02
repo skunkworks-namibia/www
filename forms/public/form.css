@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font: 1rem/1.55 Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 42rem; margin: auto; padding: 2rem 1.25rem; }
+h1 { line-height: 1.1; font-size: clamp(2.1rem, 5vw, 3.2rem); border-left: 5px solid #1e6bd0; padding-left: .7rem; }
+label { display: block; font-weight: 600; margin: 1rem 0; }
+input:not([type=checkbox]), select, textarea { box-sizing: border-box; display: block; width: 100%; font: inherit; padding: .55rem; margin-top: .3rem; }
+button { font: inherit; padding: .65rem 1.1rem; border: 0; border-radius: 8px; background: #03033a; color: white; }
+:focus-visible { outline: 3px solid #1e6bd0; outline-offset: 3px; }
+[role=alert] { padding: .8rem; border: 2px solid currentColor; }
