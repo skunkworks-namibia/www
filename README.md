@@ -1,17 +1,22 @@
 # Skunkworks Namibia
 
-Corporate services, developer resources and the technical blog share one static site. The website uses the Skunkworks Group colour tokens, master logos and cloud-readiness image. The assets are stored locally so the site can render without a third-party font or image service.
+[www.skunkworksna.com](https://www.skunkworksna.com/) is the country website for Skunkworks Namibia. It covers six proposed launch services, developer resources, field notes and enquiries. Skunkworks Africa handles enquiries while the Namibia operation is in formation. The [Global Presence directory](https://www.skunkworks.africa/global-presence/?market=NAM) links the country operation to the Group.
 
-## Local preview
+## Development
 
-Run `python3 -m http.server 8000 --directory docs` and visit `http://localhost:8000/`. Run `python3 scripts/check_site.py docs` to check page structure, link targets and local images.
+Serve the published directory with `python3 -m http.server 8000 --directory docs`. Run the checks from the repository root.
 
-## Publishing
+```sh
+sha256sum --check scripts/brand-assets.sha256
+python3 scripts/check_site.py docs
+```
 
-Configure GitHub Pages to deploy from `main` and `/docs`. Keep links relative so the same files work at a GitHub Pages project path and at the future corporate hostname. The private preview is at https://scaling-disco-w9mvvok.pages.github.io/ and requires repository access. The website currently routes enquiries to Skunkworks Africa.
+CI also runs Chromium checks at 320, 768 and 1440 pixels in light and dark themes. To run them locally, install the versions of Playwright and axe-core listed in the website workflow, run `npx playwright install chromium`, then `node scripts/check_browser.mjs`.
 
-For the custom domain, verify control of `skunkworks.na` for the organisation. Configure `www.skunkworks.na` in Pages and use the account's Pages hostname for the DNS CNAME. Verify HTTPS, redirects and certificate coverage before making the address canonical. Run `python3 scripts/configure_site.py https://www.skunkworks.na` at public cutover. After both form destinations pass delivery testing, run the same command with `--enable-forms`. Then publish the canonical sitemap, submit it in Google Search Console and add the Namibia store link once its checkout or quotation journey is verified.
+## Brand and publishing
 
-## Editorial changes
+Load the approved tokens and components before local layout styles. The tokens, components and cloud image come from the [pinned Skunkworks Design System revision](https://github.com/skunkworks-africa/brand/tree/b6526c5054cf21eda3d8eebcf4be963c507b61b0). The two transparent navigation marks are the official [corporate header assets](https://github.com/skunkworks-africa/www/tree/94af00ed5f346fdeeaa5282b60c74ca55413db4e/assets), copied from `logo-black-header.png` and `logo-white-header.png`. On a brand update, review the source, replace the local files, update the checksums and verify light and dark themes at mobile and desktop widths. [Brand guidance](https://brand.skunkworks.africa/)
 
-Edit the relevant HTML in `docs/`. For a new blog article, add the article directory and a link in `docs/blog/index.html`. Check the result on a small screen and in light and dark modes. The developer section currently provides integration guidance. Create a separate API repository when a defined integration has an owner, contract and access model.
+GitHub Pages publishes `main` from `/docs`. `docs/CNAME` identifies the public host. If it changes, configure and verify the new Pages domain and HTTPS, then run `python3 scripts/configure_site.py https://<verified-host>` and check the sitemap, social previews and Group directory links. Relative links also support a local preview.
+
+Edit the HTML in `docs/` and add new pages to `docs/sitemap.xml`. For a new field note, also link it from `docs/blog/index.html`. The separate [enquiry service](forms/README.md) has its own delivery acceptance and activation process.

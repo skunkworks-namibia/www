@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://scaling-disco-w9mvvok.pages.github.io/sitemap.xml
+Sitemap: https://www.skunkworksna.com/sitemap.xml
