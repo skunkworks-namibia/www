@@ -34,6 +34,20 @@
   --sk-group-steel-gray: #D8DEE8;
   --sk-group-slate-text: #5A6472;
 
+  /* Qatar regional primitives; opt-in, never global semantic overrides. */
+  --sk-qatar-carbon: #111111;
+  --sk-qatar-white: #FFFFFF;
+  --sk-qatar-off-white: #F7F7F5;
+  --sk-qatar-graphite: #15171A;
+  --sk-qatar-muted: #595959;
+  --sk-qatar-border: #D4D4D4;
+  --sk-qatar-control-border: #767676;
+  --sk-qatar-maroon: #8A1538;
+  --sk-qatar-deep-maroon: #6F102D;
+  --sk-qatar-maroon-tint: #E8A6B7;
+  --sk-qatar-dark-border: #999999;
+  --sk-qatar-dark-hover: #303030;
+
   /* Compatibility aliases for consumers of the original palette. */
   --sk-academy-ink-navy: var(--sk-group-ink-navy);
   --sk-academy-skunk-blue: var(--sk-group-skunk-blue);
