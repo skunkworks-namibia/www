@@ -41,14 +41,12 @@ class Page(HTMLParser):
             self.social[attrs["property"]] = attrs.get("content")
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self.schema_text = []
-        if tag == "a" and "brand" in attrs.get("class", "").split():
+        if tag == "a" and "sk-global-brand" in attrs.get("class", "").split():
             self.in_brand = True
         if self.in_brand and tag == "img":
-            self.marks["light"] = attrs.get("src", "")
-        if self.in_brand and tag == "source" and re.fullmatch(
-            r"\(\s*prefers-color-scheme\s*:\s*dark\s*\)", attrs.get("media", "")
-        ):
-            self.marks["dark"] = attrs.get("srcset", "")
+            for theme in ("light", "dark"):
+                if f"sk-{theme}-logo" in attrs.get("class", "").split():
+                    self.marks[theme] = attrs.get("src", "")
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 self.errors.append("Duplicate id: " + attrs["id"])
@@ -100,9 +98,20 @@ def check_page(file, page, root, origin):
             page.errors.append(f"JSON-LD {role} URL must match the country site")
 
     assets = root / "assets"
-    expected = [assets / name for name in ("tokens.css", "components.css", "site.css")]
+    expected = [assets / name for name in ("tokens.css", "components.css", "site.css", "brand-navigation.css")]
     if [(file.parent / href).resolve() for href in page.stylesheets] != expected:
-        page.errors.append("Load local brand tokens, components and site styles in order")
+        page.errors.append("Load local brand tokens, components, site styles and global navigation in order")
+    depth = len(file.relative_to(root).parts) - 1
+    prefix = "../" * depth if depth else "./"
+    template = (root.parent / "scripts/global-navigation.html").read_text().replace("{{root}}", prefix)
+    data = file.read_text()
+    if template not in data:
+        page.errors.append("Global header and dialogs must match the pinned navigation template")
+    for script in ("theme-init.js", "brand-navigation.js"):
+        if f'src="{prefix}assets/{script}"' not in data:
+            page.errors.append(f"Missing global navigation dependency {script}")
+    if 'aria-label="Namibia navigation"' not in data:
+        page.errors.append("Preserve secondary Namibia navigation")
     for theme, name in (("light", "logo-black.png"), ("dark", "logo-white.png")):
         if (file.parent / page.marks.get(theme, "")).resolve() != assets / name:
             page.errors.append(f"Use the approved {theme}-theme header mark")
@@ -113,6 +122,8 @@ def check_palette(assets):
     tokens = set(re.findall(r"(--sk-[\w-]+)\s*:", (assets / "tokens.css").read_text()))
     unknown = set(re.findall(r"var\(\s*(--sk-[\w-]+)", css)) - tokens
     issues = [f"Undefined brand token {name}" for name in sorted(unknown)]
+    if re.search(r"var\(\s*--sk-group-(?:ink-navy|skunk-blue)\s*\)", css):
+        issues.append("Use neutral semantic colours for Namibia surfaces")
     if re.search(r"--sk-[\w-]+\s*:", css):
         issues.append("Local styles override a shared brand token")
     # Layout declarations may use transparent/currentColor or a colour from the pinned palette.
